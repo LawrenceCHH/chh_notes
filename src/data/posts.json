@@ -58,5 +58,23 @@
     "readTime": "閱讀時間約 28 分鐘",
     "markdownPath": "src/posts/2026-08-14-敏捷開發-SDD-BDD-TDD-運作指南.md",
     "filename": "2026-08-14-敏捷開發-SDD-BDD-TDD-運作指南.md"
+  },
+  {
+    "id": "google-keep-notes-report",
+    "slug": "google-keep-notes-report",
+    "title": "Google Keep 筆記分則整理（2026-08-16）",
+    "subtitle": "54 則 Keep 筆記的機械切分、分類判讀與逐字元回填校驗紀錄",
+    "date": "2026-08-13",
+    "updatedDate": "2026-08-16",
+    "background": "",
+    "style": "",
+    "cssclass": "img-grid",
+    "tags": [
+      "google_keep_report",
+      "筆記整理"
+    ],
+    "readTime": "閱讀時間約 264 分鐘",
+    "markdownPath": "src/posts/2026-08-13-google-keep-筆記整理.md",
+    "filename": "2026-08-13-google-keep-筆記整理.md"
   }
 ]

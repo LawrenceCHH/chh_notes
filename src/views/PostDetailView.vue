@@ -1,7 +1,7 @@
 <script setup>
-import { computed, ref, watch, watchEffect } from 'vue';
+import { computed, nextTick, ref, watch, watchEffect } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { usePost } from '../composables/usePosts.js';
+import { usePost, loadPostContent } from '../composables/usePosts.js';
 import { useToc } from '../composables/useToc.js';
 import MarkdownRenderer from '../components/markdown/MarkdownRenderer.vue';
 import PostTocSidebar from '../components/toc/PostTocSidebar.vue';
@@ -26,11 +26,22 @@ watchEffect(() => {
   }
 });
 
+// 文章原文改成點進來才下載,所以先清空再填,避免看到上一篇的殘留內容。
+const content = ref('');
+
 watch(
   () => route.params.slug,
-  () => {
+  async (slug) => {
+    content.value = '';
+    if (!slug) return;
+    const loaded = await loadPostContent(String(slug));
+    // 載入期間使用者可能已經換到別篇,結果過期就丟掉。
+    if (String(route.params.slug) !== String(slug)) return;
+    content.value = loaded;
+    await nextTick();
     refresh();
-  }
+  },
+  { immediate: true }
 );
 </script>
 
@@ -72,7 +83,7 @@ watch(
 
     <!-- Markdown Content Container -->
     <div ref="contentContainerRef" id="post-content">
-      <MarkdownRenderer :content="postData.content" :cssclass="postData.post.cssclass || ''" />
+      <MarkdownRenderer :content="content" :cssclass="postData.post.cssclass || ''" />
     </div>
 
     <!-- Prev / Next Post Navigation -->
