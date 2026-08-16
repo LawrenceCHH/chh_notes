@@ -82,7 +82,7 @@ useHead({
 </script>
 
 <template>
-  <main v-if="postData.post" class="relative max-w-4xl mx-auto px-4 py-12">
+  <main v-if="postData.post" class="relative max-w-4xl xl:max-w-3xl mx-auto px-4 py-12">
     <!-- Desktop TOC Sidebar -->
     <PostTocSidebar
       :toc-items="tocItems"

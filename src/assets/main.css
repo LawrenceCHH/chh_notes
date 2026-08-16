@@ -510,7 +510,8 @@
   .toc-sidebar {
     position: fixed;
     top: 6rem;
-    left: max(1.5rem, calc(50vw - 38rem));
+    /* 本文容器在 xl 以上是 max-w-3xl(24rem 半寬),留 1.5rem 間距再放 12rem 寬的側欄。 */
+    left: max(1.5rem, calc(50vw - 37.5rem));
     width: 12rem;
     max-height: calc(100vh - 8rem);
     overflow-y: auto;
