@@ -1,0 +1,65 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同時間只允許一個部署在跑,避免兩次 push 疊在一起互相覆蓋;
+# 排隊中的部署不取消,讓每次 push 最終都會跑完並上線。
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # scripts/generate-posts-metadata.js 會用 git log 取文章最後更新
+          # 日期,淺層 clone (fetch-depth: 1) 拿不到完整歷史,必須設 0。
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          # package.json 的 engines 宣告 ^22.18.0 || >=24.12.0,CI 跟著它走。
+          # 本機目前是 Node 20,建置雖然可跑,但那是「碰巧相容」不是「宣告支援」;
+          # CI 用工具鏈自己宣告支援的版本才不會踩到未知差異。本機建議升到 22。
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

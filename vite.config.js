@@ -66,7 +66,11 @@ export default defineConfig({
     includedRoutes(paths) {
       const staticPaths = paths.filter((p) => !p.includes(':'))
       const postPaths = readPostSlugs().map((slug) => `/posts/${slug}`)
-      return [...staticPaths, ...postPaths]
+      // GitHub Pages 找不到路徑時會直接回傳 dist/404.html(靜態檔案伺服器
+      // 慣例,不是前端路由接手)。'/404' 沒有對應的靜態路由,會落到
+      // catch-all `/:pathMatch(.*)*` 渲染 NotFoundView,vite-ssg 依路徑
+      // 命名輸出檔案,產生的檔名剛好就是 `404.html`,不需要事後改檔名。
+      return [...staticPaths, ...postPaths, '/404']
     },
   },
 })
