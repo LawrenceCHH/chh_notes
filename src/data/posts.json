@@ -1,0 +1,36 @@
+[
+  {
+    "id": "2026-08-16-vue3-重構筆記",
+    "title": "Vue 3 重構筆記：從 Vite MPA 到現代化靜態筆記站架構",
+    "subtitle": "技術選型取捨、Card DSL 管線移植、GitHub Pages 子路徑部署與 SEO 靜態化解法",
+    "date": "2026-08-16",
+    "updatedDate": "2026-08-16",
+    "background": "",
+    "style": "",
+    "tags": [
+      "Vue",
+      "前端",
+      "重構",
+      "架構設計"
+    ],
+    "readTime": "閱讀時間約 10 分鐘",
+    "markdownPath": "src/posts/2026-08-16-vue3-重構筆記.md"
+  },
+  {
+    "id": "2026-08-15-卡片語法速查表",
+    "title": "卡片語法速查表：Card DSL 與結構化區塊完整指引",
+    "subtitle": "7 大 Card DSL 家族與 Markdown 語意轉換語法說明與撰寫規範",
+    "date": "2026-08-15",
+    "updatedDate": "2026-08-16",
+    "background": "",
+    "style": "",
+    "tags": [
+      "Markdown",
+      "DSL",
+      "前端",
+      "規格文件"
+    ],
+    "readTime": "閱讀時間約 8 分鐘",
+    "markdownPath": "src/posts/2026-08-15-卡片語法速查表.md"
+  }
+]

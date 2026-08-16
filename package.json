@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "generate:posts": "node scripts/generate-posts-metadata.js",
+    "dev": "npm run generate:posts && vite",
+    "build": "npm run generate:posts && vite build",
     "preview": "vite preview",
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
@@ -13,6 +14,7 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "marked": "^12.0.2",
     "vue": "^3.5.40",
     "vue-router": "^5.2.0"
   },
