@@ -72,7 +72,7 @@ watch(
 
     <!-- Markdown Content Container -->
     <div ref="contentContainerRef" id="post-content">
-      <MarkdownRenderer :content="postData.content" />
+      <MarkdownRenderer :content="postData.content" :cssclass="postData.post.cssclass || ''" />
     </div>
 
     <!-- Prev / Next Post Navigation -->

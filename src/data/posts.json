@@ -8,6 +8,7 @@
     "updatedDate": "2026-08-16",
     "background": "",
     "style": "",
+    "cssclass": "",
     "tags": [
       "Vue",
       "前端",
@@ -27,6 +28,7 @@
     "updatedDate": "2026-08-16",
     "background": "",
     "style": "",
+    "cssclass": "",
     "tags": [
       "Markdown",
       "DSL",
@@ -36,5 +38,25 @@
     "readTime": "閱讀時間約 8 分鐘",
     "markdownPath": "src/posts/2026-08-15-卡片語法速查表.md",
     "filename": "2026-08-15-卡片語法速查表.md"
+  },
+  {
+    "id": "sdd-bdd-tdd-in-agile",
+    "slug": "sdd-bdd-tdd-in-agile",
+    "title": "SDD × BDD × TDD 在敏捷團隊的實際運作指南",
+    "subtitle": "把意圖層、行為層與實作層擺對位置，並分級導入而不是全套照跑",
+    "date": "2026-08-14",
+    "updatedDate": "2026-08-16",
+    "background": "",
+    "style": "",
+    "cssclass": "img-grid",
+    "tags": [
+      "agile",
+      "SDD",
+      "BDD",
+      "TDD"
+    ],
+    "readTime": "閱讀時間約 28 分鐘",
+    "markdownPath": "src/posts/2026-08-14-敏捷開發-SDD-BDD-TDD-運作指南.md",
+    "filename": "2026-08-14-敏捷開發-SDD-BDD-TDD-運作指南.md"
   }
 ]

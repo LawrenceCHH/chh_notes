@@ -15,17 +15,19 @@ const POST_STYLES_DIR = path.join(__dirname, '../src/assets/post-styles');
 const tailwindCssContent = fs.existsSync(TAILWIND_CSS_PATH) ? fs.readFileSync(TAILWIND_CSS_PATH, 'utf8') : '';
 const seenSlugs = new Set();
 
+// 網址用的英文 slug。欄位名是 en-slug，與 Obsidian 筆記庫既有的 front matter
+// 慣例（tags / cssclass 等）並存；檔名可以是中文，網址一律走這個值。
 function validateSlug(slug, sourceFile) {
   if (!slug) {
-    console.error(`[build:metadata] 錯誤：${sourceFile} 缺少必要的 "slug" front matter 欄位。`);
+    console.error(`[build:metadata] 錯誤：${sourceFile} 缺少必要的 "en-slug" front matter 欄位。`);
     process.exit(1);
   }
   if (!/^[a-z0-9-]+$/.test(slug)) {
-    console.error(`[build:metadata] 錯誤：${sourceFile} 的 slug "${slug}" 格式不合法（只允許小寫英數字與連字號）。`);
+    console.error(`[build:metadata] 錯誤：${sourceFile} 的 en-slug "${slug}" 格式不合法（只允許小寫英數字與連字號）。`);
     process.exit(1);
   }
   if (seenSlugs.has(slug)) {
-    console.error(`[build:metadata] 錯誤：發現重複的 slug "${slug}"（在 ${sourceFile}）。`);
+    console.error(`[build:metadata] 錯誤：發現重複的 en-slug "${slug}"（在 ${sourceFile}）。`);
     process.exit(1);
   }
   seenSlugs.add(slug);
@@ -153,18 +155,22 @@ files.forEach(file => {
   // 自動抓取最後編輯時間
   const updatedDate = getFileUpdatedDate(filePath);
 
-  validateSlug(metadata.slug, file);
+  const slug = metadata['en-slug'];
+  validateSlug(slug, file);
   validateStyle(metadata.style, file);
 
   posts.push({
-    id: metadata.slug,
-    slug: metadata.slug,
-    title: metadata.title || metadata.slug,
+    id: slug,
+    slug,
+    title: metadata.title || slug,
     subtitle: metadata.subtitle || '',
     date: date || '',
     updatedDate: updatedDate || '',
     background: metadata.background || '',
     style: metadata.style || '',
+    // Obsidian 筆記庫的 cssclass 慣例：掛在文章容器上,讓筆記在網站上維持
+    // 與 Obsidian 內相同的排版（例如 img-grid 的圖片格線）。不顯示給讀者看。
+    cssclass: metadata.cssclass || '',
     tags: tags.filter(Boolean),
     readTime,
     markdownPath: `src/posts/${file}`,
