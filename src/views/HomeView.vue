@@ -1,8 +1,54 @@
 <script setup>
-import { RouterLink } from 'vue-router';
+import { watch, onMounted } from 'vue';
+import { useRoute, useRouter, RouterLink } from 'vue-router';
 import { usePosts } from '../composables/usePosts.js';
+import { usePagination } from '../composables/usePagination.js';
+import PaginationControls from '../components/filter/PaginationControls.vue';
 
+const route = useRoute();
+const router = useRouter();
 const { posts } = usePosts();
+
+const {
+  currentPage,
+  totalPages,
+  paginatedItems,
+  goToPage,
+} = usePagination(posts, 5);
+
+function syncFromRoute() {
+  const page = parseInt(route.query.page, 10) || 1;
+  goToPage(page);
+}
+
+function syncToRoute() {
+  const query = {};
+  if (currentPage.value > 1) {
+    query.page = String(currentPage.value);
+  }
+
+  const currentPageStr = route.query.page || '';
+  const newPageStr = query.page || '';
+
+  if (currentPageStr !== newPageStr) {
+    router.replace({ query });
+  }
+}
+
+watch(currentPage, () => {
+  syncToRoute();
+});
+
+watch(
+  () => route.query.page,
+  () => {
+    syncFromRoute();
+  }
+);
+
+onMounted(() => {
+  syncFromRoute();
+});
 </script>
 
 <template>
@@ -14,11 +60,11 @@ const { posts } = usePosts();
 
     <div class="space-y-8">
       <article
-        v-for="post in posts"
-        :key="post.id"
+        v-for="post in paginatedItems"
+        :key="post.slug || post.id"
         class="border-b border-sand/30 pb-8 last:border-b-0"
       >
-        <RouterLink :to="`/posts/${post.id}`" class="group block no-underline">
+        <RouterLink :to="`/posts/${post.slug || post.id}`" class="group block no-underline">
           <div class="flex flex-wrap items-center gap-3 text-xs text-muted-text mb-2">
             <time :datetime="post.date">{{ post.date }}</time>
             <span>&middot;</span>
@@ -47,5 +93,11 @@ const { posts } = usePosts();
         </RouterLink>
       </article>
     </div>
+
+    <PaginationControls
+      v-if="totalPages > 1"
+      v-model:current-page="currentPage"
+      :total-pages="totalPages"
+    />
   </main>
 </template>

@@ -13,6 +13,23 @@ const OUTPUT_JSON = path.join(__dirname, '../src/data/posts.json');
 const TAILWIND_CSS_PATH = path.join(__dirname, '../src/assets/main.css');
 const POST_STYLES_DIR = path.join(__dirname, '../src/assets/post-styles');
 const tailwindCssContent = fs.existsSync(TAILWIND_CSS_PATH) ? fs.readFileSync(TAILWIND_CSS_PATH, 'utf8') : '';
+const seenSlugs = new Set();
+
+function validateSlug(slug, sourceFile) {
+  if (!slug) {
+    console.error(`[build:metadata] 錯誤：${sourceFile} 缺少必要的 "slug" front matter 欄位。`);
+    process.exit(1);
+  }
+  if (!/^[a-z0-9-]+$/.test(slug)) {
+    console.error(`[build:metadata] 錯誤：${sourceFile} 的 slug "${slug}" 格式不合法（只允許小寫英數字與連字號）。`);
+    process.exit(1);
+  }
+  if (seenSlugs.has(slug)) {
+    console.error(`[build:metadata] 錯誤：發現重複的 slug "${slug}"（在 ${sourceFile}）。`);
+    process.exit(1);
+  }
+  seenSlugs.add(slug);
+}
 
 // style front matter 是開放輸入，但可用的風格是封閉集合（CSS 檔 + @import 都要存在）；
 // 打錯字或漏 @import 只會讓樣式靜默不生效，build log 全綠看不出來，故在此擋成硬錯誤。
@@ -128,8 +145,6 @@ files.forEach(file => {
   const minutes = charCount < 300 ? 1 : Math.floor(charCount / 300) + 1;
   const readTime = `閱讀時間約 ${minutes} 分鐘`;
 
-  const id = path.parse(file).name;
-
   // 日期解析邏輯：優先用 frontmatter 的 date，無則解析檔名前綴 (如 YYYY-MM-DD)
   const filenameDateMatch = file.match(/^(\d{4}-\d{2}-\d{2})/);
   const filenameDate = filenameDateMatch ? filenameDateMatch[1] : '';
@@ -138,11 +153,13 @@ files.forEach(file => {
   // 自動抓取最後編輯時間
   const updatedDate = getFileUpdatedDate(filePath);
 
+  validateSlug(metadata.slug, file);
   validateStyle(metadata.style, file);
 
   posts.push({
-    id,
-    title: metadata.title || id,
+    id: metadata.slug,
+    slug: metadata.slug,
+    title: metadata.title || metadata.slug,
     subtitle: metadata.subtitle || '',
     date: date || '',
     updatedDate: updatedDate || '',
@@ -150,7 +167,8 @@ files.forEach(file => {
     style: metadata.style || '',
     tags: tags.filter(Boolean),
     readTime,
-    markdownPath: `src/posts/${file}`
+    markdownPath: `src/posts/${file}`,
+    filename: file
   });
 });
 

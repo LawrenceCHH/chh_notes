@@ -1,26 +1,49 @@
 <script setup>
-import { computed, watchEffect } from 'vue';
+import { computed, ref, watch, watchEffect } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { usePost } from '../composables/usePosts.js';
+import { useToc } from '../composables/useToc.js';
 import MarkdownRenderer from '../components/markdown/MarkdownRenderer.vue';
+import PostTocSidebar from '../components/toc/PostTocSidebar.vue';
+import PostTocDrawer from '../components/toc/PostTocDrawer.vue';
+import PostNavigation from '../components/post/PostNavigation.vue';
 
 const route = useRoute();
 const router = useRouter();
+
+const contentContainerRef = ref(null);
 
 const postData = computed(() => {
   const slug = String(route.params.slug || '');
   return usePost(slug);
 });
 
+const { tocItems, activeId, smoothJump, refresh } = useToc(contentContainerRef);
+
 watchEffect(() => {
   if (!postData.value.post) {
     router.replace({ name: 'not-found' });
   }
 });
+
+watch(
+  () => route.params.slug,
+  () => {
+    refresh();
+  }
+);
 </script>
 
 <template>
-  <main v-if="postData.post" class="max-w-4xl mx-auto px-4 py-12">
+  <main v-if="postData.post" class="relative max-w-4xl mx-auto px-4 py-12">
+    <!-- Desktop TOC Sidebar -->
+    <PostTocSidebar
+      :toc-items="tocItems"
+      :active-id="activeId"
+      @jump="smoothJump"
+    />
+
+    <!-- Header Section -->
     <header class="mb-10 pb-8 border-b border-sand/40">
       <div class="flex flex-wrap items-center gap-3 text-sm text-muted-text mb-4">
         <time :datetime="postData.post.date">{{ postData.post.date }}</time>
@@ -47,6 +70,22 @@ watchEffect(() => {
       </div>
     </header>
 
-    <MarkdownRenderer :content="postData.content" />
+    <!-- Markdown Content Container -->
+    <div ref="contentContainerRef" id="post-content">
+      <MarkdownRenderer :content="postData.content" />
+    </div>
+
+    <!-- Prev / Next Post Navigation -->
+    <PostNavigation
+      :prev-post="postData.prevPost"
+      :next-post="postData.nextPost"
+    />
+
+    <!-- Mobile TOC Drawer + FAB Button -->
+    <PostTocDrawer
+      :toc-items="tocItems"
+      :active-id="activeId"
+      @jump="smoothJump"
+    />
   </main>
 </template>
