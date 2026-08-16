@@ -22,7 +22,7 @@ export function usePagination(itemsSource, initialPageSize = 10) {
     return items.value.slice(start, end);
   });
 
-  // Calculate page range for pagination controls (matches travel site algorithm)
+  // Calculate page range for pagination controls (ported from the original site's algorithm)
   const pageRange = computed(() => {
     const total = totalPages.value;
     const current = Math.max(1, Math.min(currentPage.value, total));

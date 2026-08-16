@@ -17,6 +17,7 @@
   --color-primary: #6f675b; /* 由 #948979 加深衍生的暖褐強調色，CTA/連結/hover/TOC active，對白底雙向約 5.57:1 通過 AA */
   --color-primary-dark: #595249;
   --color-hero-text: #f4ecdd; /* 封面圖遮罩上的標題文字專用，與站內底色無關（Hero 一律深遮罩＋淺字），確保深/淺封面圖雙情境都過 AA */
+  --color-danger: #a8342a; /* 錯誤／失敗訊息專用（表單送出失敗等），對白底約 6.4:1 通過 AA */
 }
 
 @layer base {
