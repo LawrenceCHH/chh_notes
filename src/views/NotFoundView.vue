@@ -1,4 +1,11 @@
-<script setup></script>
+<script setup>
+import { useSeoMeta } from '@unhead/vue';
+
+useSeoMeta({
+  title: 'chh_notes 技術筆記｜找不到頁面',
+  robots: 'noindex, nofollow',
+});
+</script>
 
 <template>
   <main class="max-w-4xl mx-auto px-4 py-8">

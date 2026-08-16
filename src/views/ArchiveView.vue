@@ -1,12 +1,18 @@
 <script setup>
 import { watch, onMounted } from 'vue';
 import { useRoute, useRouter, RouterLink } from 'vue-router';
+import { useSeoMeta } from '@unhead/vue';
 import { usePosts } from '../composables/usePosts.js';
 import { usePostFilter } from '../composables/usePostFilter.js';
 import { usePagination } from '../composables/usePagination.js';
 import TagFilterDropdown from '../components/filter/TagFilterDropdown.vue';
 import SearchBox from '../components/filter/SearchBox.vue';
 import PaginationControls from '../components/filter/PaginationControls.vue';
+
+useSeoMeta({
+  title: 'chh_notes 技術筆記｜文章歸檔',
+  description: '全部技術文章索引清單,可依標籤篩選與搜尋。',
+});
 
 const route = useRoute();
 const router = useRouter();

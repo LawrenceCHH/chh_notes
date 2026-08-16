@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CHH Notes</title>
+    <!-- title / description / OG meta 一律由 @unhead/vue 的 useSeoMeta() 注入
+         (預設值見 src/App.vue,逐篇覆寫見 src/views/PostDetailView.vue),
+         這裡刻意不寫死 <title>,避免和注入內容重複出現兩個 title 標籤。 -->
+    <!--app-head-->
   </head>
   <body>
     <div id="app"></div>

@@ -1,9 +1,14 @@
 <script setup>
 import { watch, onMounted } from 'vue';
 import { useRoute, useRouter, RouterLink } from 'vue-router';
+import { useSeoMeta } from '@unhead/vue';
 import { usePosts } from '../composables/usePosts.js';
 import { usePagination } from '../composables/usePagination.js';
 import PaginationControls from '../components/filter/PaginationControls.vue';
+
+useSeoMeta({
+  title: 'chh_notes 技術筆記｜首頁',
+});
 
 const route = useRoute();
 const router = useRouter();

@@ -6,7 +6,7 @@
   "scripts": {
     "generate:posts": "node scripts/generate-posts-metadata.js",
     "dev": "npm run generate:posts && vite",
-    "build": "npm run generate:posts && vite build",
+    "build": "npm run generate:posts && vite-ssg build && node scripts/generate-seo-files.mjs",
     "preview": "vite preview",
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
@@ -14,7 +14,9 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@unhead/vue": "2.1.17",
     "marked": "^12.0.2",
+    "vite-ssg": "28.3.0",
     "vue": "^3.5.40",
     "vue-router": "^5.2.0"
   },
@@ -32,6 +34,7 @@
     "prettier": "3.9.5",
     "tailwindcss": "^4.3.3",
     "vite": "^8.1.5",
+    "vite-plugin-pwa": "1.3.0",
     "vite-plugin-vue-devtools": "^8.1.5",
     "vue-eslint-parser": "^10.4.1"
   },

@@ -16,6 +16,7 @@
       "架構設計"
     ],
     "readTime": "閱讀時間約 10 分鐘",
+    "noindex": false,
     "markdownPath": "src/posts/2026-08-16-vue3-重構筆記.md",
     "filename": "2026-08-16-vue3-重構筆記.md"
   },
@@ -36,6 +37,7 @@
       "規格文件"
     ],
     "readTime": "閱讀時間約 8 分鐘",
+    "noindex": false,
     "markdownPath": "src/posts/2026-08-15-卡片語法速查表.md",
     "filename": "2026-08-15-卡片語法速查表.md"
   },
@@ -56,6 +58,7 @@
       "TDD"
     ],
     "readTime": "閱讀時間約 28 分鐘",
+    "noindex": false,
     "markdownPath": "src/posts/2026-08-14-敏捷開發-SDD-BDD-TDD-運作指南.md",
     "filename": "2026-08-14-敏捷開發-SDD-BDD-TDD-運作指南.md"
   },
@@ -74,6 +77,7 @@
       "筆記整理"
     ],
     "readTime": "閱讀時間約 264 分鐘",
+    "noindex": false,
     "markdownPath": "src/posts/2026-08-13-google-keep-筆記整理.md",
     "filename": "2026-08-13-google-keep-筆記整理.md"
   }

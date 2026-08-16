@@ -1,12 +1,21 @@
 <script setup>
 import { computed, nextTick, ref, watch, watchEffect } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { useSeoMeta, useHead } from '@unhead/vue';
 import { usePost, loadPostContent } from '../composables/usePosts.js';
 import { useToc } from '../composables/useToc.js';
 import MarkdownRenderer from '../components/markdown/MarkdownRenderer.vue';
 import PostTocSidebar from '../components/toc/PostTocSidebar.vue';
 import PostTocDrawer from '../components/toc/PostTocDrawer.vue';
 import PostNavigation from '../components/post/PostNavigation.vue';
+
+const SITE_URL = 'https://lawrencechh.github.io/chh_notes/';
+const DEFAULT_OG_IMAGE = `${SITE_URL}img/icons/icon-512.png`;
+
+function resolveOgImage(background) {
+  if (!background) return DEFAULT_OG_IMAGE;
+  return `${SITE_URL}${String(background).replace(/^\/+/, '')}`;
+}
 
 const route = useRoute();
 const router = useRouter();
@@ -26,23 +35,50 @@ watchEffect(() => {
   }
 });
 
-// 文章原文改成點進來才下載,所以先清空再填,避免看到上一篇的殘留內容。
-const content = ref('');
+// 文章原文改成點進來才下載。這裡用 top-level await 在元件的 setup 階段就同步
+// 取得「當下這個 slug」的內文,讓元件變成 async component:
+// - SSG(vite-ssg)在 Node 端 renderToString 時會等待這個 Promise resolve 完才輸出
+//   HTML,產生出來的靜態頁才真的含有文章內文,不是空殼(見 src/App.vue 的 <Suspense>)。
+// - 換頁到別篇文章(上一篇/下一篇連結)不會重新建立這個元件實例,setup 不會重跑,
+//   靠下面的 watch 負責重新載入,這段只在瀏覽器端執行,不影響 SSG 輸出。
+// 動態 import 逐篇切 chunk 的行為不變(見 usePosts.js 的註解),沒有改回 eager。
+const initialSlug = String(route.params.slug || '');
+const content = ref(initialSlug ? await loadPostContent(initialSlug) : '');
 
 watch(
   () => route.params.slug,
   async (slug) => {
+    const slugStr = String(slug || '');
+    if (slugStr === initialSlug) return; // 元件掛載當下那篇已經在上面載入過了
     content.value = '';
-    if (!slug) return;
-    const loaded = await loadPostContent(String(slug));
+    if (!slugStr) return;
+    const loaded = await loadPostContent(slugStr);
     // 載入期間使用者可能已經換到別篇,結果過期就丟掉。
-    if (String(route.params.slug) !== String(slug)) return;
+    if (String(route.params.slug) !== slugStr) return;
     content.value = loaded;
     await nextTick();
     refresh();
-  },
-  { immediate: true }
+  }
 );
+
+useSeoMeta({
+  title: () => postData.value.post?.title || 'chh_notes 技術筆記',
+  description: () => postData.value.post?.subtitle || '',
+  ogTitle: () => postData.value.post?.title || '',
+  ogDescription: () => postData.value.post?.subtitle || '',
+  ogType: 'article',
+  ogUrl: () => `${SITE_URL}posts/${postData.value.post?.slug || ''}`,
+  ogImage: () => resolveOgImage(postData.value.post?.background),
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => postData.value.post?.title || '',
+  twitterDescription: () => postData.value.post?.subtitle || '',
+});
+
+// 單篇排除索引(noindex front matter)。預設全部照常索引,見 posts.json 的 noindex 欄位。
+useHead({
+  meta: () =>
+    postData.value.post?.noindex ? [{ name: 'robots', content: 'noindex, nofollow' }] : [],
+});
 </script>
 
 <template>

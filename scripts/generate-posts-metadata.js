@@ -173,6 +173,9 @@ files.forEach(file => {
     cssclass: metadata.cssclass || '',
     tags: tags.filter(Boolean),
     readTime,
+    // 單篇排除索引：front matter 加 `noindex: true` 時,靜態頁輸出 robots noindex
+    // meta,且該篇不進 sitemap.xml。預設 false(照常索引)。
+    noindex: metadata.noindex === 'true',
     markdownPath: `src/posts/${file}`,
     filename: file
   });
