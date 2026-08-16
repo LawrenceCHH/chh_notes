@@ -1,6 +1,10 @@
 20260524_markdown_pdf.css
 .vscode/
-docs/
+# 規劃文件不進版控。用 docs/* 而非 docs/ 才能對單一檔案開例外
+# （忽略整個目錄時 git 不會進去看,底下的 ! 規則會失效）。
+docs/*
+# 例外:維護入口文件要進版控,後續維護者(含 AI agent)靠它接手
+!docs/update.md
 .claude/settings.local.json
 
 # Logs
