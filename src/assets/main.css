@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: 'Lora', 'Noto Serif TC', 'Songti TC', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+  /* 2026-07-12 三版改版：白底＋灰色為主的深色字體，偶爾搭配四色票中的暖褐色系當強調色
+     （取代二版一度嘗試的全站深色主題——使用者確認要保留白色底色）。
+     四色 #222831/#393E46/#948979/#DFD0B8 拆成兩個家族運用：#222831/#393E46 這組偏冷的
+     深灰供「灰色為主」的文字使用；#948979/#DFD0B8 這組偏暖的褐/米供「偶爾搭配的其他
+     顏色」（強調色/邊框/標籤底）使用。詳見 doc/project.md 設計決策章節。 */
+  --color-ink: #222831; /* 標題、主要內文——灰色為主的深色字體 */
+  --color-muted-text: #61656b; /* 次要文字（meta、副標、版權宣告），由 #393E46 淺化衍生，對白底約 5.86:1 通過 AA */
+  --color-muted: #888b90; /* 淺灰，僅供 disabled 文字／裝飾（常搭配 opacity-40 使用），不可用於一般內文 */
+  --color-sand: #948979; /* 暖灰褐（色票原色），邊框/分隔線/標籤底/hover 底色——偶爾搭配的其他顏色 */
+  --color-paper: #ffffff; /* 頁面整體底色：白色 */
+  --color-surface: #ffffff; /* 卡片/導覽列/下拉選單/抽屜等「抬升面」底色，與 paper 同白，靠 border-sand 區隔層次 */
+  --color-primary: #6f675b; /* 由 #948979 加深衍生的暖褐強調色，CTA/連結/hover/TOC active，對白底雙向約 5.57:1 通過 AA */
+  --color-primary-dark: #595249;
+  --color-hero-text: #f4ecdd; /* 封面圖遮罩上的標題文字專用，與站內底色無關（Hero 一律深遮罩＋淺字），確保深/淺封面圖雙情境都過 AA */
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans); /* Use sans-serif for clean, modern Chinese layout */
+    font-size: 18px; /* Slightly smaller size for better CJK character density */
+    line-height: 1.7; /* Comfortable line-height for Chinese text block reading */
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+    font-weight: 700; /* 700 weight looks sharper and less blurry than 800 for CJK characters */
+  }
+
+  p {
+    margin: 24px 0; /* Adjusted spacing for CJK paragraphs */
+  }
+
+  p a {
+    text-decoration: underline;
+  }
+
+  a {
+    color: var(--color-ink);
+  }
+
+  a:hover,
+  a:focus {
+    color: var(--color-primary);
+  }
+
+  /* 2026-07-21：拿掉全站 blockquote 的斜體/muted 設定，改由 .prose blockquote 全權
+     接管雜誌感 pull-quote 樣式（見 .prose 區塊），避免非文章區域殘留斜體樣式。 */
+
+  ::selection {
+    color: var(--color-paper);
+    background: var(--color-primary);
+  }
+}

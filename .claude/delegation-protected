@@ -1,0 +1,9 @@
+# agy-delegate 執行前會快照這些路徑,執行後若發現被刪除會自動還原。
+# 一行一個路徑,相對於專案根目錄。
+.git
+.claude
+.vscode
+docs
+.env.production
+.gitignore
+20260524_markdown_pdf.css

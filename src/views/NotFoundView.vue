@@ -1,0 +1,8 @@
+<script setup></script>
+
+<template>
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold text-ink">404 - 找不到頁面</h1>
+    <p class="mt-4 text-muted-text">您所請求的頁面不存在。</p>
+  </main>
+</template>
